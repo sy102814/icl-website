@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주요 사업 — ICL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: #191f28;
+      min-width: 1440px;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; }
+
+    /* ─── Tokens ─── */
+    :root {
+      --primary : #0c225f;
+      --grey-4  : #191f28;
+      --grey-3  : #4e5968;
+      --grey-2  : #e2e6ef;
+      --grey-0  : #ffffff;
+    }
+
+    /* ═══════════════════════════════
+       GNB
+    ═══════════════════════════════ */
+    .gnb {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 80px;
+      background: var(--grey-0);
+      border-bottom: 1px solid var(--grey-2);
+      display: flex;
+      align-items: center;
+      padding: 0 120px;
+    }
+    .gnb__logo {
+      width: 120px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .gnb__spacer { flex: 1; }
+    .gnb__nav {
+      display: flex;
+      gap: 56px;
+      height: 80px;
+      align-items: center;
+    }
+    .gnb__nav a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 80px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--grey-4);
+      white-space: nowrap;
+      transition: color .2s;
+    }
+    .gnb__nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%; height: 3px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .gnb__nav a:hover { color: var(--primary); }
+    .gnb__nav a:hover::after { opacity: 1; }
+    .gnb__nav a.active {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .gnb__nav a.active::after { opacity: 1; }
+
+    /* ═══════════════════════════════
+       Page Header
+    ═══════════════════════════════ */
+    .page-header {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+    }
+    .page-header__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .page-header__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(12,34,95,.08) 0%, rgba(12,34,95,0) 60%);
+    }
+    .page-header__text {
+      position: absolute;
+      top: 50%; left: 120px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      /* 이 페이지는 텍스트가 다크 컬러 */
+      color: var(--grey-4);
+    }
+    .page-header__title {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -.5px;
+    }
+    .page-header__sub {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -.032px;
+      max-width: 600px;
+    }
+
+    /* ═══════════════════════════════
+       Business Section
+    ═══════════════════════════════ */
+    .business-section {
+      width: 100%;
+      padding: 48px 120px 80px;
+    }
+
+    /* 4-card grid: each 285px, gap 20px → total 1200px */
+    .card-list {
+      display: flex;
+      gap: 20px;
+      width: 1200px;
+    }
+
+    /* ── Business Card ── */
+    .biz-card {
+      width: 285px;
+      height: 500px;
+      flex-shrink: 0;
+      background: var(--grey-0);
+      border: 1px solid var(--grey-2);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .biz-card:hover {
+      box-shadow: 0 8px 32px rgba(12,34,95,.12);
+      transform: translateY(-2px);
+    }
+
+    /* Thumbnail */
+    .biz-card__thumb {
+      width: 285px;
+      height: 240px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .biz-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Content */
+    .biz-card__body {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--grey-0);
+    }
+
+    /* Number + Title row */
+    .biz-card__head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+    .biz-card__num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.084px;
+      flex-shrink: 0;
+    }
+    .biz-card__title {
+      font-size: 18px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Divider */
+    .biz-card__divider {
+      width: 100%;
+      height: 1px;
+      background: var(--grey-2);
+    }
+
+    /* Description */
+    .biz-card__desc {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -.028px;
+      color: var(--grey-3);
+    }
+
+    /* ═══════════════════════════════
+       Footer
+    ═══════════════════════════════ */
+    .footer {
+      width: 100%;
+      height: 200px;
+      background: var(--grey-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 120px;
+    }
+    .footer__left {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+    }
+    .footer__logo {
+      width: 120px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .footer__info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer__row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer__text {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -.039px;
+      color: var(--grey-0);
+      white-space: nowrap;
+    }
+    .footer__vsep {
+      width: 1px;
+      height: 12px;
+      background: rgba(255,255,255,.4);
+      flex-shrink: 0;
+    }
+    .footer__copy {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--grey-2);
+    }
+    .footer__banners {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .footer__banner {
+      width: 140px;
+      height: 48px;
+      background: var(--grey-0);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .2s;
+    }
+    .footer__banner:hover { opacity: .88; }
+    .footer__banner img {
+      max-width: 100px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ GNB ══════════════════════════════════════ -->
+<header class="gnb">
+  <a href="index.html">
+    <img class="gnb__logo"
+         src="./assets/images/gnb-logo.png"
+         alt="ICL 아씨엘" />
+  </a>
+  <div class="gnb__spacer"></div>
+  <nav class="gnb__nav" aria-label="메인 네비게이션">
+    <a href="about.html">아씨엘 소개</a>
+    <a href="#" class="active">주요 사업</a>
+    <a href="exhibition.html">온라인 전시</a>
+    <a href="disclosure.html">기부금 사용 내역</a>
+    <a href="news.html">소식과 참여</a>
+    <a href="support.html">후원하기</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ══ Page Header ════════════════════════════ -->
+  <div class="page-header">
+    <img class="page-header__bg"
+         src="./assets/images/projects-page-header-bg.png"
+         alt="" role="presentation" />
+    <div class="page-header__overlay" aria-hidden="true"></div>
+    <div class="page-header__text">
+      <h1 class="page-header__title">주요 사업</h1>
+      <p class="page-header__sub">문화예술 전시, 교육, 학술, 교류 등<br />아씨엘의 주요 사업을 한눈에 확인할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- ══ Business Card Section ══════════════════ -->
+  <section class="business-section" aria-labelledby="biz-title">
+    <div class="card-list">
+
+      <!-- 01 문화예술 전시 -->
+      <article class="biz-card">
+        <div class="biz-card__thumb">
+          <img src="./assets/images/projects-card01-thumb.png"
+               alt="문화예술 전시 썸네일" />
+        </div>
+        <div class="biz-card__body">
+          <div class="biz-card__head">
+            <span class="biz-card__num">01</span>
+            <span class="biz-card__title">문화예술 전시</span>
+          </div>
+          <div class="biz-card__divider" aria-hidden="true"></div>
+          <p class="biz-card__desc">장애인 작가 초대전을 통해<br />
+문화예술의 포용 가치를 확산하고,<br />
+<br />
+해외 작가 초청 전시와 온라인 전시를 통해<br />
+문화예술의 접근성을 넓혀갑니다.</p>
+        </div>
+      </article>
+
+      <!-- 02 교육 및 인재양성 -->
+      <article class="biz-card">
+        <div class="biz-card__thumb">
+          <img src="./assets/images/projects-card02-thumb.png"
+               alt="교육 및 인재양성 썸네일" />
+        </div>
+        <div class="biz-card__body">
+          <div class="biz-card__head">
+            <span class="biz-card__num">02</span>
+            <span class="biz-card__title">교육 및 인재양성</span>
+          </div>
+          <div class="biz-card__divider" aria-hidden="true"></div>
+          <p class="biz-card__desc">문화경영 분야 전문가와 함께<br />
+체계적인 교육 과정을 운영하며,<br />
+<br />
+이론과 실무를 겸비한<br />
+차세대 문화예술 인재를 양성합니다.</p>
+        </div>
+      </article>
+
+      <!-- 03 학술 및 발간 -->
+      <article class="biz-card">
+        <div class="biz-card__thumb">
+          <img src="./assets/images/projects-card03-thumb.png"
+               alt="학술 및 발간 썸네일" />
+        </div>
+        <div class="biz-card__body">
+          <div class="biz-card__head">
+            <span class="biz-card__num">03</span>
+            <span class="biz-card__title">학술 및 발간</span>
+          </div>
+          <div class="biz-card__divider" aria-hidden="true"></div>
+          <p class="biz-card__desc">전문 세미나와 협회지 발간을 통해<br />
+문화예술 분야의 지식을 축적하고,<br />
+<br />
+전문 지식의 사회적 확산에<br />
+기여합니다.</p>
+        </div>
+      </article>
+
+      <!-- 04 국내외 교류 -->
+      <article class="biz-card">
+        <div class="biz-card__thumb">
+          <img src="./assets/images/projects-card04-thumb.png"
+               alt="국내외 교류 썸네일" />
+        </div>
+        <div class="biz-card__body">
+          <div class="biz-card__head">
+            <span class="biz-card__num">04</span>
+            <span class="biz-card__title">국내외 교류</span>
+          </div>
+          <div class="biz-card__divider" aria-hidden="true"></div>
+          <p class="biz-card__desc">국내외 문화예술 기관 및 전문가와의<br />
+협력 네트워크를 구축하며,<br />
+<br />
+문화예술 분야의 교류와 협력을<br />
+확대합니다.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ Footer ════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer__left">
+    <img class="footer__logo"
+         src="./assets/images/footer-logo.png"
+         alt="ICL 아씨엘" />
+    <div class="footer__info">
+      <div class="footer__row">
+        <span class="footer__text">대표 : 신준호</span>
+        <div class="footer__vsep"></div>
+        <span class="footer__text">주소 : 서울특별시 용산구 원효로 90길 11, 용산더프라임 101동 B203호</span>
+      </div>
+      <div class="footer__row">
+        <span class="footer__text">이메일 : utah0202@hotmail.com</span>
+        <div class="footer__vsep"></div>
+        <span class="footer__text">대표전화 : 010-4192-5440</span>
+        <div class="footer__vsep"></div>
+        <span class="footer__text">고유번호 : 234-82-00894</span>
+      </div>
+      <div class="footer__row">
+        <span class="footer__copy">© 2026 사단법인 아씨엘 All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer__banners">
+    <a class="footer__banner"
+       href="https://www.acrc.go.kr/" target="_blank" rel="noopener noreferrer"
+       aria-label="국민권익위원회 바로가기">
+      <img src="./assets/images/footer-banner-acrc.png" alt="국민권익위원회" />
+    </a>
+    <a class="footer__banner"
+       href="https://www.nts.go.kr/nts/main.do" target="_blank" rel="noopener noreferrer"
+       aria-label="국세청 바로가기">
+      <img src="./assets/images/footer-banner-nts.png" alt="국세청" />
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>

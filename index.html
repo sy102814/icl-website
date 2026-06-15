@@ -1,0 +1,644 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICL - 사단법인 아씨엘</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ───────────────────────────────────────
+       Reset & Base
+    ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: #191f28;
+      min-width: 1440px;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ───────────────────────────────────────
+       Design Tokens
+    ─────────────────────────────────────── */
+    :root {
+      --primary:  #0c225f;
+      --grey-4:   #191f28;
+      --grey-3:   #4e5968;
+      --grey-2:   #e2e6ef;
+      --grey-0:   #ffffff;
+    }
+
+    /* ───────────────────────────────────────
+       Shared: Arrow SVG icon
+    ─────────────────────────────────────── */
+    .icon-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       1. GNB
+    ═══════════════════════════════════════ */
+    .gnb {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      height: 80px;
+      background: var(--grey-0);
+      display: flex;
+      align-items: center;
+      padding: 0 120px;
+      border-bottom: 1px solid var(--grey-2);
+    }
+    .gnb__logo {
+      width: 120px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .gnb__spacer { flex: 1; }
+    .gnb__nav {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      height: 80px;
+    }
+    .gnb__nav a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 80px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--grey-4);
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+    .gnb__nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 3px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .gnb__nav a:hover { color: var(--primary); }
+    .gnb__nav a:hover::after { opacity: 1; }
+
+    /* ═══════════════════════════════════════
+       2. Hero Section
+    ═══════════════════════════════════════ */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 680px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      padding: 140px 120px;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .hero__content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: flex-start;
+      width: 1200px;
+    }
+    .hero__heading {
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 500;
+      font-size: 64px;
+      line-height: 1.4;
+      letter-spacing: -0.128px;
+      color: var(--grey-4);
+    }
+    .hero__heading .accent { color: var(--primary); display: block; }
+    .hero__subtitle {
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: var(--grey-3);
+    }
+    .hero__buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 56px;
+      padding: 0 32px;
+      border-radius: 28px;
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.82; }
+    .btn--primary { background: var(--primary); color: var(--grey-0); }
+    .btn--secondary {
+      background: var(--grey-0);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* ═══════════════════════════════════════
+       3. Core Value Section
+    ═══════════════════════════════════════ */
+    .core-values {
+      width: 100%;
+      padding: 80px 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+    .core-values__title {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      color: var(--grey-4);
+      text-align: center;
+    }
+    .core-values__title .accent { color: var(--primary); }
+    .core-values__divider {
+      width: 72px;
+      height: 1px;
+      background: var(--grey-2);
+    }
+    .core-values__card {
+      width: 1200px;
+      background: var(--grey-0);
+      border-radius: 12px;
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+    .core-values__item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .core-values__num {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      color: var(--grey-2);
+    }
+    .core-values__name {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.044px;
+      color: var(--primary);
+    }
+    .core-values__desc {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+      color: var(--grey-3);
+    }
+    .core-values__sep {
+      width: 1px;
+      height: 120px;
+      background: var(--grey-2);
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       4. Transparency Banner
+    ═══════════════════════════════════════ */
+    .transparency {
+      width: 100%;
+      padding: 0 120px 48px;
+    }
+    .transparency__inner {
+      width: 1200px;
+      min-height: 196px;
+      background: linear-gradient(90deg, #0c225f 0%, #071642 100%);
+      border-radius: 16px;
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .transparency__left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex: 1;
+    }
+    .transparency__icon {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .transparency__text {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .transparency__heading {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.084px;
+      color: var(--grey-0);
+    }
+    .transparency__body {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .transparency__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: var(--grey-0);
+      border-radius: 32px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .transparency__cta:hover { opacity: 0.85; }
+
+    /* ═══════════════════════════════════════
+       5. Notice Section
+    ═══════════════════════════════════════ */
+    .notice {
+      width: 100%;
+      padding: 80px 120px;
+    }
+    .notice__header {
+      width: 1200px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .notice__title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.084px;
+      color: var(--grey-4);
+    }
+    .notice__more {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--grey-3);
+      transition: color 0.2s;
+    }
+    .notice__more:hover { color: var(--primary); }
+    .notice__table {
+      width: 1200px;
+      display: flex;
+      flex-direction: column;
+    }
+    .notice__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--grey-2);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .notice__row:hover .notice__row-title { color: var(--primary); }
+    .notice__row-title {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+      color: var(--grey-4);
+      transition: color 0.2s;
+    }
+    .notice__row-date {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.028px;
+      color: var(--grey-3);
+    }
+
+    /* ═══════════════════════════════════════
+       6. Footer
+    ═══════════════════════════════════════ */
+    .footer {
+      width: 100%;
+      height: 200px;
+      background: var(--grey-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 120px;
+    }
+    .footer__left {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+    }
+    .footer__logo {
+      width: 120px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .footer__info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer__row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer__text {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.039px;
+      color: var(--grey-0);
+      white-space: nowrap;
+    }
+    .footer__sep {
+      width: 1px;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+    .footer__copy {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--grey-2);
+    }
+    .footer__banners {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .footer__banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 140px;
+      height: 48px;
+      background: var(--grey-0);
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+    .footer__banner:hover { opacity: 0.9; }
+    .footer__banner img {
+      max-width: 100px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════
+       GNB
+  ══════════════════════════ -->
+  <header class="gnb">
+    <img class="gnb__logo"
+         src="./assets/images/gnb-logo.png"
+         alt="아씨엘 로고" />
+    <div class="gnb__spacer"></div>
+    <nav class="gnb__nav" aria-label="메인 네비게이션">
+      <a href="about.html">아씨엘 소개</a>
+      <a href="projects.html">주요 사업</a>
+      <a href="exhibition.html">온라인 전시</a>
+      <a href="disclosure.html">기부금 사용 내역</a>
+      <a href="news.html">소식과 참여</a>
+      <a href="support.html">후원하기</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════
+         Hero Section
+    ══════════════════════════ -->
+    <section class="hero" aria-label="메인 히어로">
+      <img class="hero__bg"
+           src="./assets/images/index-hero-bg.png"
+           alt="" role="presentation" />
+      <div class="hero__content">
+        <h1 class="hero__heading">
+          포용과 사랑으로 잇는
+          <span class="accent">문화예술</span>
+        </h1>
+        <p class="hero__subtitle">
+          문화예술을 통해 사람과 사람을 연결하고,<br />
+          모두가 함께하는 예술 생태계를 만들어갑니다.
+        </p>
+        <div class="hero__buttons">
+          <a href="about.html" class="btn btn--primary">
+            아씨엘 소개
+            <!-- right-arrow SVG (mirrored from Figma's left-arrow) -->
+            <span class="icon-arrow" aria-hidden="true">
+              <svg width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 6.32275H15M15 6.32275L9.5 0.82275M15 6.32275L9.5 11.8228" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+          <a href="support.html" class="btn btn--secondary">후원하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════
+         Core Value Section
+    ══════════════════════════ -->
+    <section class="core-values" aria-labelledby="core-values-title">
+      <h2 id="core-values-title" class="core-values__title">
+        문화예술은 <span class="accent">사람과 사람을 연결하는 힘</span>을 가지고 있습니다.
+      </h2>
+      <div class="core-values__divider" aria-hidden="true"></div>
+      <div class="core-values__card">
+
+        <div class="core-values__item">
+          <p class="core-values__num">01</p>
+          <p class="core-values__name">Inclusive</p>
+          <p class="core-values__desc">모두가 함께하는<br />포용의 가치를 실현합니다.</p>
+        </div>
+
+        <div class="core-values__sep" aria-hidden="true"></div>
+
+        <div class="core-values__item">
+          <p class="core-values__num">02</p>
+          <p class="core-values__name">Cultural Exchange</p>
+          <p class="core-values__desc">다양한 문화예술 교류를 통해<br />문화와 사람을 연결합니다.</p>
+        </div>
+
+        <div class="core-values__sep" aria-hidden="true"></div>
+
+        <div class="core-values__item">
+          <p class="core-values__num">03</p>
+          <p class="core-values__name">Learning</p>
+          <p class="core-values__desc">배움과 나눔을 통해<br />지속 가능한 성장을 추구합니다.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════
+         Transparency Banner
+    ══════════════════════════ -->
+    <div class="transparency">
+      <div class="transparency__inner">
+        <div class="transparency__left">
+          <img class="transparency__icon"
+               src="./assets/images/index-transparency-icon.svg"
+               alt="" role="presentation" />
+          <div class="transparency__text">
+            <p class="transparency__heading">기부금 모금 및 활용 내역을 투명하게 공개합니다.</p>
+            <p class="transparency__body">기부금 모금 및 활용 내역을 누구나 확인할 수 있도록 공개합니다.</p>
+          </div>
+        </div>
+        <a href="disclosure.html" class="transparency__cta">
+          기부금 모금 및 활용실적 확인하기
+          <span class="icon-arrow" aria-hidden="true">
+            <svg width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 6.32275H15M15 6.32275L9.5 0.82275M15 6.32275L9.5 11.8228" stroke="#0c225f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════
+         Notice Section
+    ══════════════════════════ -->
+    <section class="notice" aria-labelledby="notice-title">
+      <div class="notice__header">
+        <h2 id="notice-title" class="notice__title">공지사항</h2>
+        <a href="notice.html" class="notice__more">
+          더보기
+          <span class="icon-arrow" aria-hidden="true">
+            <svg width="16" height="13" viewBox="0 0 16 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 6.32275H15M15 6.32275L9.5 0.82275M15 6.32275L9.5 11.8228" stroke="#4e5968" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+      <div class="notice__table" role="list">
+        <a href="notice.html" class="notice__row" role="listitem">
+          <span class="notice__row-title">2026년 기부금 수입 및 지출 명세서</span>
+          <span class="notice__row-date">2026.06.02</span>
+        </a>
+        <a href="notice.html" class="notice__row" role="listitem">
+          <span class="notice__row-title">2026년 기부금 수입 및 지출 명세서</span>
+          <span class="notice__row-date">2026.06.02</span>
+        </a>
+        <a href="notice.html" class="notice__row" role="listitem">
+          <span class="notice__row-title">2026년 기부금 수입 및 지출 명세서</span>
+          <span class="notice__row-date">2026.06.02</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════
+       Footer
+  ══════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__left">
+      <img class="footer__logo"
+           src="./assets/images/footer-logo.png"
+           alt="아씨엘 로고" />
+      <div class="footer__info">
+        <div class="footer__row">
+          <span class="footer__text">대표 : 신준호</span>
+          <div class="footer__sep"></div>
+          <span class="footer__text">주소 : 서울특별시 용산구 원효로 90길 11, 용산더프라임 101동 B203호</span>
+        </div>
+        <div class="footer__row">
+          <span class="footer__text">이메일 : utah0202@hotmail.com</span>
+          <div class="footer__sep"></div>
+          <span class="footer__text">대표전화 : 010-4192-5440</span>
+          <div class="footer__sep"></div>
+          <span class="footer__text">고유번호 : 234-82-00894</span>
+        </div>
+        <div class="footer__row">
+          <span class="footer__copy">© 2026 사단법인 아씨엘 All rights reserved.</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__banners">
+      <a class="footer__banner"
+         href="https://www.acrc.go.kr/"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="국민권익위원회 바로가기">
+        <img src="./assets/images/footer-banner-acrc.png" alt="국민권익위원회" />
+      </a>
+      <a class="footer__banner"
+         href="https://www.nts.go.kr/nts/main.do"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="국세청 바로가기">
+        <img src="./assets/images/footer-banner-nts.png" alt="국세청" />
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

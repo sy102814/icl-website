@@ -1,0 +1,492 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>후원하기 - 사단법인 아씨엘</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0C225F;
+      --grey-0: #FFFFFF;
+      --grey-1: #F4F6FA;
+      --grey-2: #E2E6EF;
+      --grey-3: #4E5968;
+      --grey-4: #191F28;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-width: 1440px;
+      background: #fff;
+      color: var(--grey-4);
+    }
+
+    /* ── GNB ── */
+    .gnb {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 80px;
+      background: #fff;
+      border-bottom: 1px solid var(--grey-2);
+      display: flex;
+      align-items: center;
+      padding: 0 120px;
+    }
+    .gnb__logo {
+      width: 120px;
+      height: 60px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .gnb__logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .gnb__spacer { flex: 1; }
+    .gnb__nav {
+      display: flex;
+      gap: 56px;
+      height: 80px;
+      align-items: center;
+    }
+    .gnb__nav a {
+      position: relative;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--grey-4);
+      white-space: nowrap;
+    }
+    .gnb__nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 3px;
+      width: 100%;
+      background: var(--primary);
+      opacity: 0;
+    }
+    .gnb__nav a.active {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .gnb__nav a.active::after {
+      opacity: 1;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+    }
+    .page-header__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .page-header__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12,34,95,0.10), rgba(12,34,95,0));
+    }
+    .page-header__text {
+      position: absolute;
+      top: 50%;
+      left: 120px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--grey-4);
+    }
+    .page-header__title {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+    .page-header__sub {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+    }
+
+    /* ── Content Section ── */
+    .content-section {
+      padding: 120px 120px 80px;
+    }
+
+    /* ── Donation Section ── */
+    .donation-section {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      align-items: center;
+      width: 1200px;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      width: 1200px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      width: 1200px;
+    }
+    .section-title__divider {
+      flex: 1;
+      height: 1px;
+      background: var(--grey-2);
+    }
+    .section-title__text {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.084px;
+      color: var(--grey-4);
+      white-space: nowrap;
+    }
+    .section-header__sub {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.028px;
+      color: var(--grey-3);
+      text-align: center;
+      width: 376px;
+    }
+
+    /* Donation Cards */
+    .donation-cards {
+      display: flex;
+      gap: 24px;
+      width: 1200px;
+    }
+
+    /* Card base */
+    .donation-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 40px;
+      width: 588px;
+      border: 1px solid var(--grey-2);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+    .card-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .card-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+    .card-text__title {
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.044px;
+      color: var(--grey-4);
+      width: 100%;
+    }
+    .card-text__sub {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.028px;
+      color: var(--grey-3);
+      width: 100%;
+    }
+
+    /* Donate Button */
+    .btn-donate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 280px;
+      height: 52px;
+      background: var(--primary);
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Account Info Box */
+    .account-box {
+      width: 460px;
+      background: var(--grey-1);
+      border: 1px solid var(--grey-2);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: -0.028px;
+    }
+    .account-row {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 56px;
+      padding: 0 24px;
+      border-bottom: 1px solid var(--grey-2);
+    }
+    .account-row:last-child {
+      border-bottom: none;
+    }
+    .account-row__label {
+      width: 60px;
+      font-weight: 500;
+      color: var(--grey-3);
+      flex-shrink: 0;
+    }
+    .account-row__value {
+      font-weight: 600;
+      color: var(--grey-4);
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      height: 200px;
+      background: var(--grey-4);
+      padding: 0 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer__left {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+    }
+    .footer__logo {
+      width: 120px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+    .footer__info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer__row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer__row span {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.039px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .footer__divider {
+      width: 1px;
+      height: 12px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .footer__copy {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--grey-2);
+      white-space: nowrap;
+    }
+    .footer__banners {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .footer__banner {
+      width: 140px;
+      height: 48px;
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer__banner img {
+      height: 28px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GNB -->
+  <header class="gnb">
+    <a href="./index.html" class="gnb__logo">
+      <img src="./assets/images/gnb-logo.png" alt="ICL 로고">
+    </a>
+    <div class="gnb__spacer"></div>
+    <nav class="gnb__nav">
+      <a href="./about.html">아씨엘 소개</a>
+      <a href="./projects.html">주요 사업</a>
+      <a href="./exhibition.html">온라인 전시</a>
+      <a href="./disclosure.html">기부금 사용 내역</a>
+      <a href="./news.html">소식과 참여</a>
+      <a href="./support.html" class="active">후원하기</a>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <img class="page-header__bg"
+         src="./assets/images/support-page-header-bg.png"
+         alt="">
+    <div class="page-header__overlay"></div>
+    <div class="page-header__text">
+      <h1 class="page-header__title">후원</h1>
+      <p class="page-header__sub">여러분의 소중한 후원은 문화예술 전시, 교육 및 교류 사업 운영에 사용됩니다.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main>
+    <div class="content-section">
+      <div class="donation-section">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <div class="section-title">
+            <div class="section-title__divider"></div>
+            <h2 class="section-title__text">후원 방법 안내</h2>
+            <div class="section-title__divider"></div>
+          </div>
+          <p class="section-header__sub">후원 링크 및 계좌 정보를 통해 후원에 참여하실 수 있습니다.</p>
+        </div>
+
+        <!-- Donation Cards -->
+        <div class="donation-cards">
+
+          <!-- Card 1: 후원 링크 -->
+          <div class="donation-card">
+            <div class="card-icon">
+              <img src="./assets/images/support-icon-link.svg" alt="링크 아이콘">
+            </div>
+            <div class="card-text">
+              <p class="card-text__title">후원 링크</p>
+              <p class="card-text__sub">아래 링크를 통해 후원에 참여하실 수 있습니다.</p>
+            </div>
+            <a href="#" class="btn-donate">후원하기</a>
+          </div>
+
+          <!-- Card 2: 계좌 후원 -->
+          <div class="donation-card">
+            <div class="card-icon">
+              <img src="./assets/images/support-icon-bank.svg" alt="은행 아이콘">
+            </div>
+            <div class="card-text">
+              <p class="card-text__title">계좌 후원</p>
+              <p class="card-text__sub">아래 계좌 정보를 통해 후원금을 전달하실 수 있습니다.</p>
+            </div>
+            <div class="account-box">
+              <div class="account-row">
+                <span class="account-row__label">은행명</span>
+                <span class="account-row__value">신한은행</span>
+              </div>
+              <div class="account-row">
+                <span class="account-row__label">계좌번호</span>
+                <span class="account-row__value">140-016-283344</span>
+              </div>
+              <div class="account-row">
+                <span class="account-row__label">예금주</span>
+                <span class="account-row__value">사단법인 아씨엘</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__left">
+      <img class="footer__logo"
+           src="./assets/images/footer-logo.png"
+           alt="ICL 로고">
+      <div class="footer__info">
+        <div class="footer__row">
+          <span>대표 : 신준호</span>
+          <div class="footer__divider"></div>
+          <span>주소 : 서울특별시 용산구 원효로 90길 11, 용산더프라임 101동 B203호</span>
+        </div>
+        <div class="footer__row">
+          <span>이메일 : utah0202@hotmail.com</span>
+          <div class="footer__divider"></div>
+          <span>대표전화 : 010-4192-5440</span>
+          <div class="footer__divider"></div>
+          <span>고유번호 : 234-82-00894</span>
+        </div>
+        <div class="footer__row">
+          <span class="footer__copy">© 2026 사단법인 아씨엘 All rights reserved.</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__banners">
+      <a href="https://www.acrc.go.kr/" target="_blank" class="footer__banner">
+        <img src="./assets/images/footer-banner-acrc.png"
+             alt="국민권익위원회">
+      </a>
+      <a href="https://www.nts.go.kr/nts/main.do" target="_blank" class="footer__banner">
+        <img src="./assets/images/footer-banner-nts.png"
+             alt="국세청">
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

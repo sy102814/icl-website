@@ -1,0 +1,417 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>협회지 - 사단법인 아씨엘</title>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0C225F;
+      --grey-0: #FFFFFF;
+      --grey-1: #F4F6FA;
+      --grey-2: #E2E6EF;
+      --grey-3: #4E5968;
+      --grey-4: #191F28;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-width: 1440px;
+      background: #fff;
+      color: var(--grey-4);
+    }
+
+    /* ── GNB ── */
+    .gnb {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 80px;
+      background: #fff;
+      border-bottom: 1px solid var(--grey-2);
+      display: flex;
+      align-items: center;
+      padding: 0 120px;
+    }
+    .gnb__logo {
+      width: 120px;
+      height: 60px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .gnb__logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .gnb__spacer { flex: 1; }
+    .gnb__nav {
+      display: flex;
+      gap: 56px;
+      height: 80px;
+      align-items: center;
+    }
+    .gnb__nav a {
+      position: relative;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--grey-4);
+      white-space: nowrap;
+    }
+    .gnb__nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 3px;
+      width: 100%;
+      background: var(--primary);
+      opacity: 0;
+    }
+    .gnb__nav a.active {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .gnb__nav a.active::after {
+      opacity: 1;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+    }
+    .page-header__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .page-header__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12,34,95,0.10), rgba(12,34,95,0));
+    }
+    .page-header__text {
+      position: absolute;
+      top: 50%;
+      left: 120px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--grey-4);
+    }
+    .page-header__title {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+    }
+    .page-header__sub {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+    }
+
+    /* ── Content Section ── */
+    .content-section {
+      padding: 48px 120px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* ── Community Tab ── */
+    .community-tab {
+      display: flex;
+      border: 1px solid var(--grey-2);
+      border-radius: 8px;
+      overflow: hidden;
+      width: 1200px;
+    }
+    .tab-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 400px;
+      height: 56px;
+      padding: 0 24px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+      color: var(--grey-4);
+      background: #fff;
+      border: 1px solid var(--grey-2);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-item.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* ── Board Header ── */
+    .board-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 1200px;
+    }
+    .board-header__title {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.084px;
+      color: var(--grey-4);
+    }
+    .board-header__sub {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+      color: var(--grey-3);
+    }
+
+    /* ── Data Table ── */
+    .data-table {
+      width: 1200px;
+      border: 1px solid var(--grey-2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .table-header {
+      display: flex;
+      align-items: center;
+      height: 56px;
+      background: var(--grey-2);
+      padding: 0 24px;
+    }
+    .table-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.028px;
+      color: var(--grey-4);
+      white-space: nowrap;
+    }
+    .table-cell--title { width: 672px; }
+    .table-cell--date  { width: 240px; }
+    .table-cell--file  { width: 240px; }
+
+    .table-empty {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 240px;
+      border-bottom: 1px solid var(--grey-2);
+      background: #fff;
+    }
+    .table-empty p {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -0.032px;
+      color: var(--grey-3);
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      height: 200px;
+      background: var(--grey-4);
+      padding: 0 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer__left {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+    }
+    .footer__logo {
+      width: 120px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+    .footer__info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer__row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer__row span {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.039px;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .footer__divider {
+      width: 1px;
+      height: 12px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .footer__copy {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--grey-2);
+      white-space: nowrap;
+    }
+    .footer__banners {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .footer__banner {
+      width: 140px;
+      height: 48px;
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer__banner img {
+      height: 28px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- GNB -->
+  <header class="gnb">
+    <a href="./index.html" class="gnb__logo">
+      <img src="./assets/images/gnb-logo.png" alt="ICL 로고">
+    </a>
+    <div class="gnb__spacer"></div>
+    <nav class="gnb__nav">
+      <a href="./about.html">아씨엘 소개</a>
+      <a href="./projects.html">주요 사업</a>
+      <a href="./exhibition.html">온라인 전시</a>
+      <a href="./disclosure.html">기부금 사용 내역</a>
+      <a href="./news.html" class="active">소식과 참여</a>
+      <a href="./support.html">후원하기</a>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <img class="page-header__bg"
+         src="./assets/images/news-page-header-bg.png"
+         alt="">
+    <div class="page-header__overlay"></div>
+    <div class="page-header__text">
+      <h1 class="page-header__title">소식과 참여</h1>
+      <p class="page-header__sub">
+        행사 안내, 교육 모집, 협회지 발간 소식 등<br>
+        아씨엘의 다양한 소식을 확인하고 자유롭게 참여할 수 있는 공간입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main>
+    <div class="content-section">
+
+      <!-- Community Tab -->
+      <div class="community-tab">
+        <a href="./notice.html" class="tab-item">공지사항</a>
+        <a href="./magazine.html" class="tab-item active">협회지</a>
+        <a href="./board.html" class="tab-item">회원게시판</a>
+      </div>
+
+      <!-- Board Header -->
+      <div class="board-header">
+        <h2 class="board-header__title">협회지</h2>
+        <p class="board-header__sub">아씨엘이 발간한 협회지를 확인할 수 있습니다.</p>
+      </div>
+
+      <!-- Data Table (Empty State) -->
+      <div class="data-table">
+        <div class="table-header">
+          <div class="table-cell table-cell--title">제목</div>
+          <div class="table-cell table-cell--date">발행일</div>
+          <div class="table-cell table-cell--file">파일</div>
+        </div>
+        <div class="table-empty">
+          <p>현재 등록된 협회지가 없습니다.</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__left">
+      <img class="footer__logo"
+           src="./assets/images/footer-logo.png"
+           alt="ICL 로고">
+      <div class="footer__info">
+        <div class="footer__row">
+          <span>대표 : 신준호</span>
+          <div class="footer__divider"></div>
+          <span>주소 : 서울특별시 용산구 원효로 90길 11, 용산더프라임 101동 B203호</span>
+        </div>
+        <div class="footer__row">
+          <span>이메일 : utah0202@hotmail.com</span>
+          <div class="footer__divider"></div>
+          <span>대표전화 : 010-4192-5440</span>
+          <div class="footer__divider"></div>
+          <span>고유번호 : 234-82-00894</span>
+        </div>
+        <div class="footer__row">
+          <span class="footer__copy">© 2026 사단법인 아씨엘 All rights reserved.</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__banners">
+      <a href="https://www.acrc.go.kr/" target="_blank" class="footer__banner">
+        <img src="./assets/images/footer-banner-acrc.png"
+             alt="국민권익위원회">
+      </a>
+      <a href="https://www.nts.go.kr/nts/main.do" target="_blank" class="footer__banner">
+        <img src="./assets/images/footer-banner-nts.png"
+             alt="국세청">
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

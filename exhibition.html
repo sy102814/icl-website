@@ -1,0 +1,616 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="./assets/images/favicon.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>온라인 전시 — ICL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #fff;
+      color: #191f28;
+      min-width: 1440px;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; }
+
+    /* ─── Tokens ─── */
+    :root {
+      --primary : #0c225f;
+      --grey-4  : #191f28;
+      --grey-3  : #4e5968;
+      --grey-2  : #e2e6ef;
+      --grey-0  : #ffffff;
+    }
+
+    /* ═══════════════════════════════
+       GNB
+    ═══════════════════════════════ */
+    .gnb {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: 80px;
+      background: var(--grey-0);
+      border-bottom: 1px solid var(--grey-2);
+      display: flex;
+      align-items: center;
+      padding: 0 120px;
+    }
+    .gnb__logo {
+      width: 120px;
+      height: 60px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .gnb__spacer { flex: 1; }
+    .gnb__nav {
+      display: flex;
+      gap: 56px;
+      height: 80px;
+      align-items: center;
+    }
+    .gnb__nav a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 80px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--grey-4);
+      white-space: nowrap;
+      transition: color .2s;
+    }
+    .gnb__nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%; height: 3px;
+      background: var(--primary);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+    .gnb__nav a:hover { color: var(--primary); }
+    .gnb__nav a:hover::after { opacity: 1; }
+    .gnb__nav a.active {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .gnb__nav a.active::after { opacity: 1; }
+
+    /* ═══════════════════════════════
+       Page Header
+    ═══════════════════════════════ */
+    .page-header {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+    }
+    .page-header__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    /* 화이트 → 투명 그라디언트 오버레이 */
+    .page-header__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%);
+    }
+    .page-header__text {
+      position: absolute;
+      top: 50%; left: 120px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--grey-4);
+    }
+    .page-header__title {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -.5px;
+    }
+    .page-header__sub {
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: -.032px;
+      max-width: 600px;
+    }
+
+    /* ═══════════════════════════════
+       Exhibition Grid
+       3 cards × 378px + gap 33px = 1200px
+       2 rows with gap 56px
+    ═══════════════════════════════ */
+    .exhibition-section {
+      width: 100%;
+      padding: 48px 120px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .card-row {
+      display: flex;
+      gap: 33px;
+      width: 1200px;
+    }
+
+    /* ─── Exhibition Card ─── */
+    .ex-card {
+      width: 378px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    /* Thumbnail */
+    .ex-card__thumb {
+      position: relative;
+      width: 378px;
+      height: 270px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .ex-card__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+    .ex-card:hover .ex-card__thumb img {
+      transform: scale(1.04);
+    }
+
+    /* Video play button overlay */
+    .ex-card__play {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.85);
+      background: rgba(255,255,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+      transition: background .2s;
+    }
+    .ex-card:hover .ex-card__play {
+      background: rgba(255,255,255,.3);
+    }
+    .ex-card__play img {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Content */
+    .ex-card__content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 378px;
+      height: 134px;
+      overflow: hidden;
+    }
+
+    /* Title row — fixed 52px height */
+    .ex-card__title-row {
+      height: 52px;
+      display: flex;
+      align-items: center;
+    }
+    .ex-card__title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--grey-4);
+      transition: color .2s;
+    }
+    .ex-card:hover .ex-card__title { color: var(--primary); }
+
+    /* Sub row — artist | year, 22px height */
+    .ex-card__sub {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -.028px;
+      color: var(--grey-3);
+    }
+    .ex-card__sub-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--grey-3);
+      flex-shrink: 0;
+    }
+
+    /* Description — 44px height */
+    .ex-card__desc {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -.028px;
+      color: var(--grey-3);
+    }
+
+    /* ═══════════════════════════════
+       Pagination
+    ═══════════════════════════════ */
+    .pagination-wrap {
+      width: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--grey-2);
+      background: var(--grey-0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -.028px;
+      color: var(--grey-3);
+      flex-shrink: 0;
+    }
+    .page-btn:hover:not(.page-btn--active) {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .page-btn--active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--grey-0);
+    }
+    .page-btn img {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ═══════════════════════════════
+       Footer
+    ═══════════════════════════════ */
+    .footer {
+      width: 100%;
+      height: 200px;
+      background: var(--grey-4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 120px;
+    }
+    .footer__left {
+      display: flex;
+      align-items: center;
+      gap: 72px;
+    }
+    .footer__logo {
+      width: 120px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .footer__info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .footer__row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer__text {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -.039px;
+      color: var(--grey-0);
+      white-space: nowrap;
+    }
+    .footer__vsep {
+      width: 1px; height: 12px;
+      background: rgba(255,255,255,.4);
+      flex-shrink: 0;
+    }
+    .footer__copy {
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--grey-2);
+    }
+    .footer__banners {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .footer__banner {
+      width: 140px; height: 48px;
+      background: var(--grey-0);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .2s;
+    }
+    .footer__banner:hover { opacity: .88; }
+    .footer__banner img {
+      max-width: 100px;
+      max-height: 28px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ GNB ══════════════════════════════════════ -->
+<header class="gnb">
+  <a href="index.html">
+    <img class="gnb__logo"
+         src="./assets/images/gnb-logo.png"
+         alt="ICL 아씨엘" />
+  </a>
+  <div class="gnb__spacer"></div>
+  <nav class="gnb__nav" aria-label="메인 네비게이션">
+    <a href="about.html">아씨엘 소개</a>
+    <a href="projects.html">주요 사업</a>
+    <a href="#" class="active">온라인 전시</a>
+    <a href="disclosure.html">기부금 사용 내역</a>
+    <a href="news.html">소식과 참여</a>
+    <a href="support.html">후원하기</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ══ Page Header ════════════════════════════ -->
+  <div class="page-header">
+    <img class="page-header__bg"
+         src="./assets/images/exhibition-page-header-bg.png"
+         alt="" role="presentation" />
+    <div class="page-header__overlay" aria-hidden="true"></div>
+    <div class="page-header__text">
+      <h1 class="page-header__title">온라인 전시</h1>
+      <p class="page-header__sub">문화예술 작품과 전시 기록을 온라인으로 감상할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <!-- ══ Exhibition Grid ════════════════════════ -->
+  <section class="exhibition-section" aria-label="전시 목록">
+
+    <!-- Row 1 -->
+    <div class="card-row">
+
+      <!-- Card 1: Image -->
+      <article class="ex-card">
+        <div class="ex-card__thumb">
+          <img src="./assets/images/exhibition-card01-thumb.png" alt="빛의 조각 전시 이미지" />
+        </div>
+        <div class="ex-card__content">
+          <div class="ex-card__title-row">
+            <p class="ex-card__title">빛의 조각</p>
+          </div>
+          <div class="ex-card__sub">
+            <span>최수영</span>
+            <span class="ex-card__sub-sep" aria-hidden="true"></span>
+            <span>2022</span>
+          </div>
+          <div class="ex-card__desc">
+            <span>빛이 머무는 찰나의 순간</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Video (play button overlay) -->
+      <article class="ex-card">
+        <div class="ex-card__thumb">
+          <img src="./assets/images/exhibition-card02-thumb.png" alt="빛의 조각 전시 영상" />
+          <div class="ex-card__play" aria-label="영상 재생">
+            <img src="./assets/images/exhibition-play-icon.svg" alt="" role="presentation" />
+          </div>
+        </div>
+        <div class="ex-card__content">
+          <div class="ex-card__title-row">
+            <p class="ex-card__title">빛의 조각</p>
+          </div>
+          <div class="ex-card__sub">
+            <span>최수영</span>
+            <span class="ex-card__sub-sep" aria-hidden="true"></span>
+            <span>2022</span>
+          </div>
+          <div class="ex-card__desc">
+            <span>빛이 머무는 찰나의 순간</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Image -->
+      <article class="ex-card">
+        <div class="ex-card__thumb">
+          <img src="./assets/images/exhibition-card03-thumb.png" alt="빛의 조각 전시 이미지" />
+        </div>
+        <div class="ex-card__content">
+          <div class="ex-card__title-row">
+            <p class="ex-card__title">빛의 조각</p>
+          </div>
+          <div class="ex-card__sub">
+            <span>최수영</span>
+            <span class="ex-card__sub-sep" aria-hidden="true"></span>
+            <span>2022</span>
+          </div>
+          <div class="ex-card__desc">
+            <span>빛이 머무는 찰나의 순간</span>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /row 1 -->
+
+    <!-- Row 2 -->
+    <div class="card-row">
+
+      <!-- Card 4 -->
+      <article class="ex-card">
+        <div class="ex-card__thumb">
+          <img src="./assets/images/exhibition-card04-thumb.png" alt="빛의 조각 전시 이미지" />
+        </div>
+        <div class="ex-card__content">
+          <div class="ex-card__title-row">
+            <p class="ex-card__title">빛의 조각</p>
+          </div>
+          <div class="ex-card__sub">
+            <span>최수영</span>
+            <span class="ex-card__sub-sep" aria-hidden="true"></span>
+            <span>2022</span>
+          </div>
+          <div class="ex-card__desc">
+            <span>빛이 머무는 찰나의 순간</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="ex-card">
+        <div class="ex-card__thumb">
+          <img src="./assets/images/exhibition-card05-thumb.png" alt="빛의 조각 전시 이미지" />
+        </div>
+        <div class="ex-card__content">
+          <div class="ex-card__title-row">
+            <p class="ex-card__title">빛의 조각</p>
+          </div>
+          <div class="ex-card__sub">
+            <span>최수영</span>
+            <span class="ex-card__sub-sep" aria-hidden="true"></span>
+            <span>2022</span>
+          </div>
+          <div class="ex-card__desc">
+            <span>빛이 머무는 찰나의 순간</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="ex-card">
+        <div class="ex-card__thumb">
+          <img src="./assets/images/exhibition-card06-thumb.png" alt="빛의 조각 전시 이미지" />
+        </div>
+        <div class="ex-card__content">
+          <div class="ex-card__title-row">
+            <p class="ex-card__title">빛의 조각</p>
+          </div>
+          <div class="ex-card__sub">
+            <span>최수영</span>
+            <span class="ex-card__sub-sep" aria-hidden="true"></span>
+            <span>2022</span>
+          </div>
+          <div class="ex-card__desc">
+            <span>빛이 머무는 찰나의 순간</span>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /row 2 -->
+
+    <!-- Pagination -->
+    <nav class="pagination-wrap" aria-label="페이지 네비게이션">
+      <div class="pagination">
+        <!-- 이전 (left arrow) -->
+        <button class="page-btn" aria-label="이전 페이지">
+          <img src="./assets/images/exhibition-pagination-prev.svg" alt="" role="presentation" />
+        </button>
+        <!-- Page 1 -->
+        <button class="page-btn" aria-label="1페이지">1</button>
+        <!-- Page 2 (active) -->
+        <button class="page-btn page-btn--active" aria-current="page" aria-label="2페이지, 현재 페이지">2</button>
+        <!-- Page 3 -->
+        <button class="page-btn" aria-label="3페이지">3</button>
+        <!-- 다음 (right arrow — mirrored left arrow) -->
+        <button class="page-btn" aria-label="다음 페이지" style="transform: scaleX(-1);">
+          <img src="./assets/images/exhibition-pagination-next.svg" alt="" role="presentation" style="transform: scaleX(-1);" />
+        </button>
+      </div>
+    </nav>
+
+  </section>
+
+</main>
+
+<!-- ══ Footer ════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer__left">
+    <img class="footer__logo"
+         src="./assets/images/footer-logo.png"
+         alt="ICL 아씨엘" />
+    <div class="footer__info">
+      <div class="footer__row">
+        <span class="footer__text">대표 : 신준호</span>
+        <div class="footer__vsep"></div>
+        <span class="footer__text">주소 : 서울특별시 용산구 원효로 90길 11, 용산더프라임 101동 B203호</span>
+      </div>
+      <div class="footer__row">
+        <span class="footer__text">이메일 : utah0202@hotmail.com</span>
+        <div class="footer__vsep"></div>
+        <span class="footer__text">대표전화 : 010-4192-5440</span>
+        <div class="footer__vsep"></div>
+        <span class="footer__text">고유번호 : 234-82-00894</span>
+      </div>
+      <div class="footer__row">
+        <span class="footer__copy">© 2026 사단법인 아씨엘 All rights reserved.</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer__banners">
+    <a class="footer__banner"
+       href="https://www.acrc.go.kr/" target="_blank" rel="noopener noreferrer"
+       aria-label="국민권익위원회 바로가기">
+      <img src="./assets/images/footer-banner-acrc.png" alt="국민권익위원회" />
+    </a>
+    <a class="footer__banner"
+       href="https://www.nts.go.kr/nts/main.do" target="_blank" rel="noopener noreferrer"
+       aria-label="국세청 바로가기">
+      <img src="./assets/images/footer-banner-nts.png" alt="국세청" />
+    </a>
+  </div>
+</footer>
+
+</body>
+</html>
